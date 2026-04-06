@@ -4,7 +4,7 @@ import {
   addStudent,
   deleteStudent,
 } from "../services/studentService";
-import "./styles/students.css";
+import "../styles/students.css";
 
 const Students = () => {
   const [students, setStudents] = useState([]);

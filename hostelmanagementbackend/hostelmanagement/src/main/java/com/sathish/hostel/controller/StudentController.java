@@ -1,6 +1,5 @@
 package com.sathish.hostel.controller;
 
-
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,21 +13,39 @@ import com.sathish.hostel.service.StudentService;
 @CrossOrigin(origins = "*")
 public class StudentController {
 
+    // ⭐ THIS WAS MISSING (MAIN ERROR FIX)
     @Autowired
-    private StudentService service;
+    private StudentService studentService;
 
+    // =====================
+    // GET ALL STUDENTS
+    // =====================
     @GetMapping
-    public List<Student> getStudents() {
-        return service.getAllStudents();
+    public List<Student> getAllStudents() {
+        return studentService.getAllStudents();
     }
 
+    // =====================
+    // ADD STUDENT
+    // =====================
     @PostMapping
-    public Student addStudent(@RequestBody Student s) {
-        return service.saveStudent(s);
+    public Student addStudent(@RequestBody Student student) {
+        return studentService.saveStudent(student);
     }
 
+    // =====================
+    // ASSIGN BED (CLICK SYSTEM)
+    // =====================
+    @PostMapping("/assign-bed")
+    public Student assignBed(@RequestBody Student student) {
+        return studentService.assignBed(student);
+    }
+
+    // =====================
+    // DELETE STUDENT
+    // =====================
     @DeleteMapping("/{id}")
     public void deleteStudent(@PathVariable Long id) {
-        service.deleteStudent(id);
+        studentService.deleteStudent(id);
     }
 }
